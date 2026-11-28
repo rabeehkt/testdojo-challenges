@@ -22,7 +22,22 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/elements/forms.html`);
 
+  await page.getByLabel('Full Name').fill('Akash');
+  await page.getByLabel('Email').fill('benjenstark11@gmail.com');
+  await page.getByLabel('Password').fill('test@123');
+  await page.getByLabel('Confirm Password').fill('test@123');
+  await page.getByLabel('Phone').fill('1234567890');
+  await page.getByLabel('Date of Birth').fill('11/11/2001');
+
+
+
+
   // TODO: fill the form, submit it, then pick India from the autosuggest.
+
+  await page.getByRole('button',{name:'Create Account'}).click();
+
+  await page.getByPlaceholder('Search a country').pressSequentially('indi');
+  await page.getByText('India').click();
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
   await browser.close();
