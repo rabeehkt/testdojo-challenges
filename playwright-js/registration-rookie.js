@@ -22,12 +22,12 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/elements/forms.html`);
 
-  await page.getByLabel('Full Name').fill('Akash');
-  await page.getByLabel('Email').fill('benjenstark11@gmail.com');
+  await page.getByLabel('Full Name').fill('Asha Verma');
+  await page.getByLabel('Email').fill('asha.verma@example.com');
   await page.getByLabel('Password',{exact:true}).fill('test@123');
   await page.getByLabel('Confirm Password').fill('test@123');
-  await page.getByLabel('Phone').fill('1234567890');
-  await page.getByLabel('Date of Birth').pressSequentially('11/11/2001');
+  await page.getByLabel('Phone').fill('9876543210');
+  await page.getByLabel('Date of Birth').pressSequentially('21/04/1998');
 
 
 
@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
   await page.getByRole('button',{name:'Create Account'}).click();
 
-  await page.getByPlaceholder('Search a country').pressSequentially('indi');
+  await page.getByPlaceholder('Search a country').pressSequentially('ind');
   await page.getByText('India').click();
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
