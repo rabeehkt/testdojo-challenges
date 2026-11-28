@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
   await page.getByLabel('Password',{exact:true}).fill('test@123');
   await page.getByLabel('Confirm Password').fill('test@123');
   await page.getByLabel('Phone').fill('9876543210');
-  await page.getByLabel('Date of Birth').pressSequentially('21/04/1998');
+  await page.getByLabel('Date of Birth').fill('1998/04/21');
 
 
 
