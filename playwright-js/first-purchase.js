@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
 
   // TODO: buy one Wireless Mouse, then print the order number,
 
-  await page.getByRole('textbox',{name:'search'}).fill('wire');
+  //await page.getByRole('textbox',{name:'search'}).fill('wire');
 
   const product = await page.locator('.product-card');
 
