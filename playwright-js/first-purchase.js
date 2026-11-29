@@ -38,7 +38,7 @@ const { chromium } = require('playwright');
 
   await page.getByRole('button',{name:'Continue to shipping'}).click();
 
-  await page.getByLabel('Fullname').fill('Priya Shah');
+  await page.getByLabel('Full name').fill('Priya Shah');
   await page.getByLabel('Email').fill('priya@example.com');
   await page.getByLabel('Street address').fill('221 MG Road');
   await page.getByLabel('City').fill('Bengaluru');
