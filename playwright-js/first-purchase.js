@@ -53,9 +53,9 @@ await page.getByLabel('Card number').fill('4242 4242 4242 4242');
 await page.getByLabel('Expiry (MM/YY)').fill('12/30');
 await page.getByLabel('CVV').fill('123');
 
-await page.getByRole('button',{name:'Place order (₹1,299.00)'}).click();
+await page.getByRole('button', { name: /^Place order/i }).click();
 
-const orderNumber =await page.getByTestId('order-id').textContent();
+const orderNumber =await page.getByTestId('order-id').innerText();
 
 console.log(`Order number: ${orderNumber}`);
   // for example: console.log(`Order number: ${orderNumber}`);
