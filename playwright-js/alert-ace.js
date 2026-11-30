@@ -20,6 +20,32 @@ const { chromium } = require('playwright');
   await page.goto(`${baseUrl}/browser/alerts`);
 
   // TODO: handle the four dialogs.
+   await page.on('dialog',async (dialog)=>{
+    await dialog.accept()
+  })
+await page.getByRole('button',{name:'Trigger Alert'}).click();
+
+
+ 
+
+ await page.on('dialog',async (dialog)=>{
+    await dialog.reject()
+  })
+await page.getByRole('button',{name:'Trigger Confirm'}).click();
+
+await page.on('dialog',async (dialog)=>{
+    await dialog.fill('test');
+    await dialog.accept()
+
+  })
+
+await page.getByRole('button',{name:'Trigger Prompt'}).click();
+
+ await page.on('dialog',async (dialog)=>{
+    await dialog.accept()
+  })
+
+await page.getByRole('button',{name:/Trigger Delayed Alert/i}).click();
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
   await browser.close();
