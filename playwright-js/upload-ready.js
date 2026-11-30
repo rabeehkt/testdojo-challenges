@@ -29,10 +29,10 @@ const resume = join(fixtures, 'resume.pdf');
 const photo = join(fixtures, 'photo.png');
 const notes = join(fixtures, 'notes.txt');
 
-await page.getByText('Upload one file')
+await page.getByLabel('Upload one file')
   .setInputFiles(resume);
 
-  await page.getByText('Upload several files')
+  await page.getByLabel('Upload several files')
   .setInputFiles([photo, notes]);
 
     await page.locator('#upload-dropzone')
