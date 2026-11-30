@@ -35,7 +35,7 @@ await page.getByLabel('Upload one file')
   await page.getByLabel('Upload several files')
   .setInputFiles([photo, notes]);
 
-    await page.locator('#upload-dropzone')
+    await page.locator('#upload-dropzone-input')
   .setInputFiles(photo);
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
