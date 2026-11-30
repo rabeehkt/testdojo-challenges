@@ -21,15 +21,15 @@ const { chromium } = require('playwright');
   await page.goto(`${baseUrl}/browser/frames`);
 
   // TODO: click the buttons inside the frames.
-  await page.framelocator('#frame-single').locator('#frame-single-btn').click();
+  await page.frameLocator('#frame-single').locator('#frame-single-btn').click();
 
-  await page.framelocator('#frame-inner').framelocator('#frame-inner-btn').click();
+  await page.frameLocator('#frame-inner').frameLocator('#frame-inner-btn').click();
 
-  await page.framelocator('#frame-b').getByRole('button').click();
+  await page.frameLocator('#frame-b').getByRole('button').click();
 
   await page.locator('#frame-dynamic-trigger').click();
 
-  await page.framelocator('#frame-dynamic').click();
+  await page.frameLocator('#frame-dynamic').click();
 
 
 
