@@ -25,6 +25,14 @@ const { join, resolve } = require('node:path');
 
   // TODO: upload the three files.
 
+  await page.getByText('Upload one file').setInputFiles('C:/Users/rabee/Downloads/Telegram Desktop/resume.pdf');
+    await page.getByText('Upload several files').setInputFiles(['C:/Users/rabee/Downloads/Telegram Desktop/photo.png','C:/Users/rabee/Downloads/Telegram Desktop/notes.txt']);
+
+    
+
+  await page.locator('input[type="file"]:hidden')
+  .setInputFiles(join(fixtures, 'photo.png'));
+
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
   await browser.close();
 })().catch((error) => {
