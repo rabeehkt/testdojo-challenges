@@ -8,7 +8,7 @@
  * 4. Filter Table Rows: filter the names by Shah.
  */
 const { chromium } = require('playwright');
-const { expect } = require('@playwright/test');
+
 
 (async () => {
   // ---- TestDojo setup: connects to the browser the checks started. Don't change. ----
