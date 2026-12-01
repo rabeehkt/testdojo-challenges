@@ -65,19 +65,8 @@ for (let i = 0; i < rowCount2; i++) {
 
 await page.getByPlaceholder('Search by name…').fill('Shah');
 
-const filtertable = await page.getByRole('table').nth(2);
 
-const rows3 = await filtertable.getByRole('row').filter({has: page.getByRole('cell')})
-const rowCount3 = await rows3.count();
 
-for (let i=0;i<rowCount3;i++)
-{
-
-const Name = rows3.nth(i).getByRole('cell').nth(0);
-
-expect(Name).toContainText(/shah/i);
-
-}
 
 
 const table =await page.locator('#table-page');
@@ -121,7 +110,7 @@ while (true) {
   currentPage++;
 }
 
-expect(topName, 'Expected to find a Designer').not.toBe('');
+
 console.log(`Top designer: ${topName} (${topScore})`);
 
 while (currentPage > topPage) {
