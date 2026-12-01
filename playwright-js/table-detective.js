@@ -21,23 +21,23 @@ const { chromium } = require('playwright');
 
   // TODO: find the top Designer, then sort and filter the other tables.
 
- const table = page.locator('#table-static');
-const priya = table.getByRole('row').filter({ hasText: 'Priya Shah' });
+ const table1 = page.locator('#table-static');
+const priya = table1.getByRole('row').filter({ hasText: 'Priya Shah' });
 const score = priya.getByRole('cell').nth(2);
 
 console.log(await score.innerText()); // 76 in your snapshot
 
 
 
-const table =await page.locator('#table-sort');
+const table2 =await page.locator('#table-sort');
 
 
-const rows = table.getByRole('row').filter({
+const rows = table2.getByRole('row').filter({
   has: page.getByRole('cell'),
 });
 const rowCount = await rows.count();
 
-const scorebutton = await table.getByRole('button',{name:'Score'});
+const scorebutton = await table2.getByRole('button',{name:'Score'});
 
 let isDescending = false;
 
