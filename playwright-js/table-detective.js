@@ -8,6 +8,7 @@
  * 4. Filter Table Rows: filter the names by Shah.
  */
 const { chromium } = require('playwright');
+const { expect } = require('@playwright/test');
 
 (async () => {
   // ---- TestDojo setup: connects to the browser the checks started. Don't change. ----
@@ -32,10 +33,10 @@ console.log(await score.innerText()); // 76 in your snapshot
 const table2 =await page.locator('#table-sort');
 
 
-const rows = table2.getByRole('row').filter({
+const rows2 = table2.getByRole('row').filter({
   has: page.getByRole('cell'),
 });
-const rowCount = await rows.count();
+const rowCount2 = await rows2.count();
 
 const scorebutton = await table2.getByRole('button',{name:'Score'});
 
@@ -48,8 +49,8 @@ await scorebutton.click({clickCount:1});
 let previousScore = Infinity;
 isDescending = true;
 
-for (let i = 0; i < rowCount; i++) {
-  const scoreCell = rows.nth(i).getByRole('cell').nth(2);
+for (let i = 0; i < rowCount2; i++) {
+  const scoreCell = rows2.nth(i).getByRole('cell').nth(2);
   const currentScore = Number(await scoreCell.innerText());
 
     if (currentScore > previousScore) {
@@ -66,13 +67,13 @@ await page.getByPlaceholder('Search by name…').fill('Shah');
 
 const filtertable = await page.getByRole('table').nth(2);
 
-const rows = await filtertable.getByRole('row').filter({has: page.getByRole('cell')})
-const rowCount = await rows.count();
+const rows3 = await filtertable.getByRole('row').filter({has: page.getByRole('cell')})
+const rowCount3 = await rows3.count();
 
-for (let i=0;i<rowCount;i++)
+for (let i=0;i<rowCount3;i++)
 {
 
-const Name = rows.nth(i).getByRole('cell').nth(0);
+const Name = rows3.nth(i).getByRole('cell').nth(0);
 
 expect(Name).toContainText(/shah/i);
 
@@ -122,6 +123,11 @@ while (true) {
 
 expect(topName, 'Expected to find a Designer').not.toBe('');
 console.log(`Top designer: ${topName} (${topScore})`);
+
+while (currentPage > topPage) {
+  await prevButton.click();
+  currentPage--;
+}
 
 
 
