@@ -20,6 +20,115 @@ const { chromium } = require('playwright');
   await page.goto(`${baseUrl}/advanced/tables`);
 
   // TODO: find the top Designer, then sort and filter the other tables.
+
+ const table = page.locator('#table-static');
+const priya = table.getByRole('row').filter({ hasText: 'Priya Shah' });
+const score = priya.getByRole('cell').nth(2);
+
+console.log(await score.innerText()); // 76 in your snapshot
+
+
+
+const table =await page.locator('#table-sort');
+
+
+const rows = table.getByRole('row').filter({
+  has: page.getByRole('cell'),
+});
+const rowCount = await rows.count();
+
+const scorebutton = await table.getByRole('button',{name:'Score'});
+
+let isDescending = false;
+
+while (!isDescending) {
+await scorebutton.click({clickCount:1});
+
+
+let previousScore = Infinity;
+isDescending = true;
+
+for (let i = 0; i < rowCount; i++) {
+  const scoreCell = rows.nth(i).getByRole('cell').nth(2);
+  const currentScore = Number(await scoreCell.innerText());
+
+    if (currentScore > previousScore) {
+      isDescending = false;
+      break;
+    }
+
+  previousScore = currentScore;
+}
+}
+
+
+await page.getByPlaceholder('Search by name…').fill('Shah');
+
+const filtertable = await page.getByRole('table').nth(2);
+
+const rows = await filtertable.getByRole('row').filter({has: page.getByRole('cell'),})
+const rowCount = await rows.count();
+
+for (let i=0;i<rowCount;i++)
+{
+
+const Name = rows.nth(i).getByRole('cell').nth(0);
+
+expect(Name).toContainText(/shah/i);
+
+}
+
+
+const table =await page.locator('#table-page');
+
+
+const rows = table.getByRole('row').filter({
+  has: page.getByRole('cell'),
+});
+const rowCount = await rows.count();
+
+const nextButton = page.getByRole('button', { name: 'Next', exact: true });
+const prevButton = page.getByRole('button', { name: 'Prev', exact: true });
+
+let topScore = -Infinity;
+let topName = '';
+let topPage = 1;
+let currentPage = 1;
+
+while (true) {
+  const rowCount = await rows.count();
+
+  for (let i = 0; i < rowCount; i++) {
+    const cells = rows.nth(i).getByRole('cell');
+    const role = (await cells.nth(1).innerText()).trim();
+
+    if (role !== 'Designer') continue;
+
+    const score = Number(await cells.nth(2).innerText());
+
+    if (score > topScore) {
+      topScore = score;
+      topName = (await cells.nth(0).innerText()).trim();
+      topPage = currentPage;
+    }
+  }
+
+  // Read every row on this page before deciding whether to move on.
+  if (await nextButton.isDisabled()) break;
+
+  await nextButton.click();
+  currentPage++;
+}
+
+expect(topName, 'Expected to find a Designer').not.toBe('');
+console.log(`Top designer: ${topName} (${topScore})`);
+
+
+
+
+
+
+ 
   // Print with: console.log(text);
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
