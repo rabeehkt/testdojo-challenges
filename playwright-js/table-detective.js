@@ -66,7 +66,7 @@ await page.getByPlaceholder('Search by name…').fill('Shah');
 
 const filtertable = await page.getByRole('table').nth(2);
 
-const rows = await filtertable.getByRole('row').filter({has: page.getByRole('cell'),})
+const rows = await filtertable.getByRole('row').filter({has: page.getByRole('cell')})
 const rowCount = await rows.count();
 
 for (let i=0;i<rowCount;i++)
