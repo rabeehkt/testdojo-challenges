@@ -10,7 +10,9 @@
  * 5. Unstable ID: click Regenerate ID, then find the element by its
  *    data-testid and print its new id.
  */
-const { chromium,expect } = require('@playwright/test');
+const { chromium } = require('playwright');
+const { expect } = require('@playwright/test');
+
 
 
 (async () => {
