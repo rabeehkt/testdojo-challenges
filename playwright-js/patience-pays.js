@@ -22,6 +22,38 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/elements/dynamic`);
 
+  await page.getByRole('button',{name:'Load Data'}).click();
+  const delayedres= page.locator('#dyn-load-result')
+  await expect(delayedres).toBeVisible();
+  await console.log(delayedres.innerText());
+
+
+   await page.getByRole('button',{name:'Start'}).click();
+  const dynprogress= page.locator('#dyn-progress-status')
+  await expect(dynprogress).toBeVisible();
+  await console.log(dynprogress.innerText());
+
+
+   await page.getByRole('button',{name:'Start Countdown'}).click();
+  const dynstatus= page.locator('#dyn-countdown-status')
+  await expect(dynstatus).toContainText('Done!')
+  await console.log(dynstatus.innerText());
+
+
+
+    await page.getByRole('button',{name:'Submit'}).click();
+
+
+    await page.getByRole('button',{name:'Regenerate ID'}).click();
+     const dynid= page.getByTestId('dynamic-target')
+  await expect(dynid).toBeVisible();
+  await console.log(dynid.innerText());
+
+
+
+
+
+
   // TODO: wait for each element, then print the loaded text and the new id.
   // Print with: console.log(text);
 
