@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
   await page.goto(`${baseUrl}/advanced/shadow-dom`);
 
   await page.locator('#shadow-btn').click();
-   await page.locator('shadow-inner-btn').click();
+   await page.locator('#shadow-inner-btn').click();
    await page.locator('#shadow-form-input').fill('No shadow can hide from me')
 
 
