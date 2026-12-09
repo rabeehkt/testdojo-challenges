@@ -47,7 +47,7 @@ await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
   await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
   await page.getByRole('textbox', { name: 'Password' }).fill('Test1234');
     await page.getByRole('button',{name:'Sign In'}).click();
-    await page.locator('##dashboard-content').waitFor();
+    await page.locator('#dashboard-content').waitFor();
 
  
 
