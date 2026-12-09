@@ -20,6 +20,14 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/advanced/shadow-dom`);
 
+  await page.locator('#shadow-btn').click();
+   await page.locator('shadow-inner-btn').click();
+   await page.locator('#shadow-form-input').fill('No shadow can hide from me')
+
+
+
+
+
   // TODO: reach into the shadow roots.
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
