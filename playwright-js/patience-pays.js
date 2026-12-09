@@ -10,7 +10,7 @@
  * 5. Unstable ID: click Regenerate ID, then find the element by its
  *    data-testid and print its new id.
  */
-const { chromium,expect } = require('playwright');
+const { chromium,expect } = require('@playwright/test');
 
 
 (async () => {
@@ -26,19 +26,19 @@ const { chromium,expect } = require('playwright');
   await page.getByRole('button',{name:'Load Data'}).click();
   const delayedres= page.locator('#dyn-load-result')
   await expect(delayedres).toBeVisible();
-  await console.log(delayedres.innerText());
+  console.log(await delayedres.innerText());
 
 
    await page.getByRole('button',{name:'Start'}).click();
   const dynprogress= page.locator('#dyn-progress-status')
   await expect(dynprogress).toBeVisible();
-  await console.log(dynprogress.innerText());
+  console.log(await dynprogress.innerText());
 
 
    await page.getByRole('button',{name:'Start Countdown'}).click();
   const dynstatus= page.locator('#dyn-countdown-status')
   await expect(dynstatus).toContainText('Done!')
-  await console.log(dynstatus.innerText());
+ console.log(await dynstatus.innerText());
 
 
 
@@ -48,7 +48,7 @@ const { chromium,expect } = require('playwright');
     await page.getByRole('button',{name:'Regenerate ID'}).click();
      const dynid= page.getByTestId('dynamic-target')
   await expect(dynid).toBeVisible();
-  await console.log(dynid.innerText());
+ console.log(await dynid.innerText());
 
 
 
