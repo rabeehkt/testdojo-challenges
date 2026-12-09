@@ -43,7 +43,7 @@ const { chromium } = require('playwright');
 
 
 
-    await page.getByRole('button',{name:'Submit'}).click();
+    await page.getByRole('button',{name:'Submit', exact:true}).click();
 
 
     await page.getByRole('button',{name:'Regenerate ID'}).click();
