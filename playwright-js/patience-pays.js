@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
   console.log(await delayedres.innerText());
 
 
-   await page.getByRole('button',{name:'Start'}).click();
+   await page.getByRole('button',{name:'Start', exact:true}).click();
   const dynprogress= page.locator('#dyn-progress-status')
   await expect(dynprogress).toBeVisible();
   console.log(await dynprogress.innerText());
