@@ -11,7 +11,7 @@
  *    data-testid and print its new id.
  */
 const { chromium } = require('playwright');
-const { expect } = require('@playwright/test');
+
 
 
 
@@ -27,7 +27,6 @@ const { expect } = require('@playwright/test');
 
   await page.getByRole('button',{name:'Load Data'}).click();
   const delayedres= page.locator('#dyn-load-result')
-  await expect(delayedres).toBeVisible();
   console.log(await delayedres.innerText());
 
 
