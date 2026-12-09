@@ -26,6 +26,32 @@ const { chromium } = require('playwright');
   // TODO: try the three failing sign-ins, print each error, then sign in.
   // Print with: console.log(text);
 
+  await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Test1234');
+  await page.getByRole('button',{name:'Sign In'}).click();
+  console.log(await page.locator('#login-email-error').innerText())
+
+
+
+await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
+  await page.getByRole('textbox', { name: 'Password' }).fill('');
+    await page.getByRole('button',{name:'Sign In'}).click();
+  console.log(await page.locator('login-password-error').innerText())
+  
+
+  await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Wrong123');
+    await page.getByRole('button',{name:'Sign In'}).click();
+  console.log(await page.locator('login-error-summary').innerText())
+
+  await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Test1234');
+    await page.getByRole('button',{name:'Sign In'}).click();
+    await page.locator('##dashboard-content').waitFor();
+
+ 
+
+
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
   await browser.close();
 })().catch((error) => {
