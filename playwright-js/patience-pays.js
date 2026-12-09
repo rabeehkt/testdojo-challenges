@@ -10,7 +10,8 @@
  * 5. Unstable ID: click Regenerate ID, then find the element by its
  *    data-testid and print its new id.
  */
-const { chromium } = require('playwright');
+const { chromium,expect } = require('playwright');
+
 
 (async () => {
   // ---- TestDojo setup: connects to the browser the checks started. Don't change. ----
