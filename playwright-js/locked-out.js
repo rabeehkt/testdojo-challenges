@@ -20,14 +20,14 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/flows/login`);
 
-   await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+   await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
   await page.getByRole('textbox', { name: 'Password' }).fill('Guess123');
   await page.getByRole('button',{name:'Sign In'}).click();
-     await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+     await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
   await page.getByRole('textbox', { name: 'Password' }).fill('Guess123');
   await page.getByRole('button',{name:'Sign In'}).click();
 
-     await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+     await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
   await page.getByRole('textbox', { name: 'Password' }).fill('Guess123');
   await page.getByRole('button',{name:'Sign In'}).click();
   const loc =await page.locator('#login-lockout-summary');
