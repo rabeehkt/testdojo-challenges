@@ -20,6 +20,36 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/flows/login`);
 
+   await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Guess123');
+  await page.getByRole('button',{name:'Sign In'}).click();
+     await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Guess123');
+  await page.getByRole('button',{name:'Sign In'}).click();
+
+     await page.getByRole('textbox', { name: 'Email' }).fill('demo@test');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Guess123');
+  await page.getByRole('button',{name:'Sign In'}).click();
+  const loc =await page.locator('#login-lockout-summary');
+  console.log(await loc.innerText());
+  await loc.waitForEvent('hidden');
+  
+
+
+ 
+
+
+  
+
+
+
+  await page.getByRole('textbox', { name: 'Email' }).fill('demo@test.com');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Test1234');
+    await page.getByRole('button',{name:'Sign In'}).click();
+    await page.locator('#dashboard-content').waitFor();
+
+ 
+
   // TODO: trigger the lockout, print its message, wait it out, then sign in.
   // Print with: console.log(text);
 
