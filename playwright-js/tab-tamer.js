@@ -24,12 +24,22 @@ const { chromium } = require('playwright');
   const NewPage = await pagePromise;
   await NewPage.getByRole('button',{name:'Click me'}).click();
 
-   const tabs = [];
-context.on('page', tab => tabs.push(tab));       
-  await page.getByRole('link',{name:'Open Link in New Tab'}).click();
+    const tabs = [];
+  context.on('page', tab => tabs.push(tab));   // save every new tab
 
-  const tab2=await tabs[1];
-  await tab2.getByRole('button',{name:'Close Tab'}).click();
+  await page.getByRole('button', { name: 'Open 3 Tabs' }).click();
+
+  while (tabs.length < 3) {
+    await context.waitForEvent('page');        // wait for the next tab
+  }
+
+  for (const tab of tabs) {
+    await tab.waitForLoadState();              // wait for the tab to load
+    const text = await tab.locator('body').innerText();
+    if (text.includes('Tab B')) {
+      await tab.close();
+    }
+  }
 
   await page.getByRole('link',{name:'Windows'}).click();
 
