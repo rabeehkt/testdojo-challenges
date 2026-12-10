@@ -47,7 +47,7 @@ const { chromium } = require('playwright');
 
   await page.getByRole('button',{name:'Open Window (2s delay)'}).click();
 const window = await windowPromise;
-await window.getByRole('button',{name:'Click Me',exact:true}).nth(1).click()
+await window.getByRole('button',{name:'Click Me',exact:true}).click()
  
 
 
