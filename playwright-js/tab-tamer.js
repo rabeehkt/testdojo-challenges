@@ -19,7 +19,33 @@ const { chromium } = require('playwright');
   // ---- Your code ----
   await page.goto(`${baseUrl}/browser/tabs`);
 
+  const pagePromise = context.waitForEvent('page');
+  await page.getByRole('link',{name:'Open Link in New Tab'}).click();
+  const NewPage = await pagePromise;
+  await NewPage.getByRole('button',{name:'Click me'}).click();
+
+   const tabs = [];
+context.on('page', tab => tabs.push(tab));       
+  await page.getByRole('link',{name:'Open Link in New Tab'}).click();
+
+  const tab2=tabs[1];
+  await tab2.gatByRole('button',{name:'Close Tab'}).click();
+
+  await page.getByRole('link',{name:'Windows'}).click();
+
+  const pageProm = context.waitForEvent('page');
+
+  await page.getByRole('button',{name:'Open Window (2s delay)'}).click();
+const NewPage1 = await pageProm;
+await NewPage1.getByRole('button',{name:'Click Me',exact:true}).nth(1).click()
+ 
+
+
+
+
   // TODO: work with the new tabs and the delayed window.
+
+
 
   // ---- Done. This only disconnects; the browser stays open for the checks. ----
   await browser.close();
