@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   await page.getByRole('button',{name:'Sign In'}).click();
   const loc =await page.locator('#login-lockout-summary');
   console.log(await loc.innerText());
-  await loc.waitForEvent('hidden');
+  await loc.waitFor({ state: 'hidden' });
   
 
 
