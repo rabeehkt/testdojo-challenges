@@ -33,11 +33,11 @@ context.on('page', tab => tabs.push(tab));
 
   await page.getByRole('link',{name:'Windows'}).click();
 
-  const pageProm = context.waitForEvent('page');
+  const windowPromise = page.waitForEvent('popup');
 
   await page.getByRole('button',{name:'Open Window (2s delay)'}).click();
-const NewPage1 = await pageProm;
-await NewPage1.getByRole('button',{name:'Click Me',exact:true}).nth(1).click()
+const window = await windowPromise;
+await window.getByRole('button',{name:'Click Me',exact:true}).nth(1).click()
  
 
 
