@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
 context.on('page', tab => tabs.push(tab));       
   await page.getByRole('link',{name:'Open Link in New Tab'}).click();
 
-  const tab2=tabs[1];
+  const tab2=await tabs[1];
   await tab2.getByRole('button',{name:'Close Tab'}).click();
 
   await page.getByRole('link',{name:'Windows'}).click();
